@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=210 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>preview</title>
+<style>html,body{margin:0;background:var(--canvas)} .wrap{padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start} .col{flex-direction:column;align-items:stretch} .lbl{width:100%;font:400 12px/16px var(--font-text);color:var(--ink-subtle);margin:4px 0 -4px}</style>
+</head>
+<body class="rc-root">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+  <label class="rc-field"><span class="rc-field__label">Job title</span><input class="rc-input" value="Finance Manager"></label>
+  <label class="rc-field"><span class="rc-field__label">Salary range (monthly)</span><span class="rc-input-group"><span class="rc-addon">KES</span><input class="rc-input rc-num" value="350,000 – 450,000"></span></label>
+  <label class="rc-field"><span class="rc-field__label">Notice period</span><input class="rc-input" placeholder="e.g. 1 month"><span class="rc-field__hint">Asked in every interview</span></label>
+  <label class="rc-field"><span class="rc-field__label">Client contact email</span><input class="rc-input rc-input--invalid" value="amina@"><span class="rc-field__error">Enter a full email address, like amina@safaricom.co.ke</span></label>
+</div>
+</body>
+</html>

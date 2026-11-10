@@ -1,0 +1,1 @@
+ALTER TABLE "recruiter_profile" ADD COLUMN "photo_path" text;

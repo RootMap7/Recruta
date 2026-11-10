@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/*
+ * Recruta design tokens.
+ * Values come from docs/design-system/tokens.json and use the same names.
+ * lib/tokens.test.ts fails if this file drifts from tokens.json.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --canvas: #f2f3f5;
+  --surface: #ffffff;
+  --surface-sunken: #f6f7f9;
+  --line: #e3e6eb;
+  --line-strong: #7c8696;
+  --ink: #001123;
+  --ink-muted: #4a5565;
+  --ink-subtle: #5f6978;
+  --blue: #0271e4;
+  --blue-strong: #0059b8;
+  --blue-soft: #e6f0fd;
+  --blue-ink: #0062c7;
+  --on-blue: #ffffff;
+  --mint: #a2f1a9;
+  --mint-ink: #16702f;
+  --mint-soft: #e8fbe9;
+  --contrast: #001123;
+  --on-contrast: #ffffff;
+  --warning: #9a4a00;
+  --warning-soft: #fff1dc;
+  --danger: #c2261b;
+  --danger-soft: #fde8e6;
+  --coral: #ff8a5b;
+  --orchid: #f3a6f0;
+  --sun: #ffe45c;
+  --aqua: #6ce7ef;
+  --lilac: #c3cbff;
+  --on-highlight: #001123;
+  --focus: var(--blue);
+  --link: var(--blue);
+
+  /* Spacing, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Motion (CLAUDE.md: interaction and motion) */
+  --duration-micro: 120ms;
+  --duration-standard: 200ms;
+  --duration-surface: 300ms;
+}
+
+/* Tokens that share Tailwind's own namespaces are declared once, here. */
+@theme static {
+  /* Clear Tailwind's defaults so only Recruta values exist. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-*: initial;
+  --font-sans: initial;
+  --font-serif: initial;
+  --breakpoint-2xl: initial;
+  --default-font-family: var(--font-text);
+
+  /* Radius */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgba(0,17,35,0.06);
+  --shadow-float: 0 16px 40px -12px rgba(0,17,35,0.22);
+
+  /* Font families. next/font supplies --font-schibsted and --font-jetbrains. */
+  --font-display: var(--font-schibsted), "ES Rebond Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+
+  /* Type scale: text-<name> sets size, line height, tracking and weight. */
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 60px;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-xl--font-weight: 600;
+  --text-display: 44px;
+  --text-display--line-height: 44px;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-heading-1: 28px;
+  --text-heading-1--line-height: 32px;
+  --text-heading-1--letter-spacing: -0.02em;
+  --text-heading-1--font-weight: 600;
+  --text-heading-2: 20px;
+  --text-heading-2--line-height: 26px;
+  --text-heading-2--letter-spacing: -0.01em;
+  --text-heading-2--font-weight: 600;
+  --text-heading-3: 16px;
+  --text-heading-3--line-height: 22px;
+  --text-heading-3--letter-spacing: -0.005em;
+  --text-heading-3--font-weight: 600;
+  --text-numeral: 30px;
+  --text-numeral--line-height: 34px;
+  --text-numeral--letter-spacing: -0.02em;
+  --text-numeral--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-body--font-weight: 400;
+  --text-body-strong: 14px;
+  --text-body-strong--line-height: 21px;
+  --text-body-strong--font-weight: 500;
+  --text-small: 13px;
+  --text-small--line-height: 19px;
+  --text-small--font-weight: 400;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--font-weight: 500;
+  --text-code: 12px;
+  --text-code--line-height: 18px;
+  --text-code--font-weight: 400;
+
+  /* Layout */
+  --container-content: 1280px;
+  --container-measure: 70ch;
+
+  /* Easing */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Tokens declared in :root above, mapped to utilities. */
+@theme inline {
+  /* p-4 = space-4, gap-6 = space-6 and so on: the scale is space-N = N × 4px. */
+  --spacing: var(--space-1);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-blue: var(--blue);
+  --color-blue-strong: var(--blue-strong);
+  --color-blue-soft: var(--blue-soft);
+  --color-blue-ink: var(--blue-ink);
+  --color-on-blue: var(--on-blue);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --color-mint-soft: var(--mint-soft);
+  --color-contrast: var(--contrast);
+  --color-on-contrast: var(--on-contrast);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-coral: var(--coral);
+  --color-orchid: var(--orchid);
+  --color-sun: var(--sun);
+  --color-aqua: var(--aqua);
+  --color-lilac: var(--lilac);
+  --color-on-highlight: var(--on-highlight);
+  --color-focus: var(--focus);
+  --color-link: var(--link);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

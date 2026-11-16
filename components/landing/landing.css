@@ -1,0 +1,341 @@
+/*
+ * Landing page motion. Everything here animates transform and opacity only, and all of it sits
+ * behind prefers-reduced-motion: no-preference, so the page at rest is complete without it.
+ * Scroll-linked effects use CSS view timelines: where a browser lacks them, content just shows.
+ */
+
+@property --lp-score {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: true;
+}
+
+.lp-page section[id] {
+  scroll-margin-top: var(--space-16);
+}
+
+/* Score pill: the number is drawn from a counter so it can count up. */
+.lp-score {
+  --lp-score: var(--lp-to);
+}
+.lp-score::before {
+  counter-reset: lp-score var(--lp-score);
+  content: counter(lp-score);
+}
+
+/* The mint block behind one word of the headline. */
+.lp-mark {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.lp-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.1em -0.12em 0.02em;
+  z-index: -1;
+  border-radius: var(--radius-sm);
+  background: var(--mint);
+  transform-origin: left center;
+}
+
+/* Header hairline. */
+.lp-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Steps: the line that joins them. Vertical on phones, horizontal from 1024px. */
+.lp-rail {
+  transform-origin: center top;
+}
+@media (min-width: 1024px) {
+  .lp-rail {
+    transform-origin: left center;
+  }
+}
+
+.lp-marquee {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.lp-page) {
+    scroll-behavior: smooth;
+  }
+
+  .lp-mark::before {
+    animation: lp-swipe 320ms var(--ease-enter) 240ms both;
+  }
+
+  /* ---- Hero demo: one 14s loop. Screen, shortlist, approve, send. ---- */
+  .lp-score {
+    animation: lp-count 14s var(--ease-enter) infinite;
+  }
+  .lp-on-pick {
+    animation: lp-on-pick 14s var(--ease-enter) infinite both;
+  }
+  .lp-on-stage {
+    animation: lp-on-stage 14s var(--ease-enter) infinite both;
+  }
+  .lp-off-stage {
+    animation: lp-off-stage 14s var(--ease-enter) infinite both;
+  }
+  .lp-press {
+    animation: lp-press 14s var(--ease-enter) infinite both;
+  }
+  .lp-on-approve {
+    animation: lp-on-approve 14s var(--ease-enter) infinite both;
+  }
+  .lp-off-approve {
+    animation: lp-off-approve 14s var(--ease-enter) infinite both;
+  }
+  .lp-toast {
+    animation: lp-toast 14s var(--ease-enter) infinite both;
+  }
+
+  /* Floating interface pieces in the hero strip drift a few pixels. */
+  .lp-float {
+    animation: lp-float 6s ease-in-out infinite alternate;
+  }
+  .lp-float--late {
+    animation-delay: -3s;
+  }
+
+  /* ---- Feature mocks ---- */
+  .lp-stream > * {
+    animation: lp-stream 9s var(--ease-enter) infinite both;
+  }
+  .lp-stream > :nth-child(2) { animation-delay: 350ms; }
+  .lp-stream > :nth-child(3) { animation-delay: 700ms; }
+  .lp-stream > :nth-child(4) { animation-delay: 1050ms; }
+  .lp-stream > :nth-child(5) { animation-delay: 1400ms; }
+
+  .lp-drag {
+    animation: lp-drag 8s var(--ease-enter) infinite both;
+  }
+  .lp-drag-lift {
+    animation: lp-drag-lift 8s var(--ease-enter) infinite both;
+  }
+  .lp-slot {
+    animation: lp-slot 8s var(--ease-enter) infinite both;
+  }
+
+  .lp-on-paid {
+    animation: lp-on-paid 7s var(--ease-enter) infinite both;
+  }
+  .lp-off-paid {
+    animation: lp-off-paid 7s var(--ease-enter) infinite both;
+  }
+
+  .lp-marquee {
+    animation: lp-marquee 48s linear infinite;
+  }
+  .lp-marquee--back {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
+  .lp-marquee-wrap:hover .lp-marquee {
+    animation-play-state: paused;
+  }
+
+  /* Hero strip cards lift on hover, and a photograph behind one eases closer. */
+  .lp-card {
+    transition: transform var(--duration-surface) var(--ease-enter);
+  }
+  .lp-card:hover {
+    transform: translateY(-10px) rotate(-0.6deg);
+  }
+  .lp-card:nth-child(even):hover {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+  .lp-card-img {
+    transition: transform 400ms var(--ease-enter);
+  }
+  .lp-card:hover .lp-card-img {
+    transform: scale(1.06);
+  }
+
+  .lp-tile {
+    transition: transform var(--duration-standard) var(--ease-enter);
+  }
+  .lp-tile:hover {
+    transform: translateY(-3px);
+  }
+  .lp-tile:hover .lp-page-back {
+    transform: rotate(-7deg) translate(-10px, 4px);
+  }
+  .lp-tile:hover .lp-page-mid {
+    transform: rotate(-3deg) translate(-4px, 2px);
+  }
+  .lp-page-back,
+  .lp-page-mid {
+    transition: transform var(--duration-surface) var(--ease-enter);
+  }
+
+  /* ---- Scroll-linked ---- */
+  @supports (animation-timeline: view()) {
+    .lp-header::after {
+      animation: lp-fade-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+
+    .lp-reveal {
+      animation: lp-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* Tall blocks finish early so their top isn't still fading at mid-screen. */
+    .lp-reveal--tall {
+      animation-range: entry 0% entry 22%;
+    }
+
+    .lp-zoom {
+      animation: lp-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .lp-rail {
+      animation: lp-rail-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 65%;
+    }
+    @media (min-width: 1024px) {
+      .lp-rail {
+        animation-name: lp-rail-x;
+        animation-range: entry 60% cover 55%;
+      }
+    }
+
+    .lp-fan-back {
+      animation: lp-fan-back linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+    .lp-fan-mid {
+      animation: lp-fan-mid linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+  }
+}
+
+@keyframes lp-float {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(4px); }
+}
+@keyframes lp-swipe {
+  from { transform: scaleX(0); }
+}
+@keyframes lp-fade-in {
+  from { opacity: 0; }
+}
+@keyframes lp-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes lp-zoom {
+  from { transform: scale(1.12); }
+}
+@keyframes lp-rail-x {
+  from { transform: scaleX(0); }
+}
+@keyframes lp-rail-y {
+  from { transform: scaleY(0); }
+}
+@keyframes lp-fan-back {
+  from { transform: none; }
+  to { transform: rotate(-7deg) translate(-10px, 4px); }
+}
+@keyframes lp-fan-mid {
+  from { transform: none; }
+  to { transform: rotate(-3deg) translate(-4px, 2px); }
+}
+
+/* Hero loop. Each change takes about 3% of 14s, roughly 400ms. */
+@keyframes lp-count {
+  0% { --lp-score: 0; }
+  8%, 100% { --lp-score: var(--lp-to); }
+}
+@keyframes lp-on-pick {
+  0%, 18% { opacity: 0; }
+  21%, 92% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes lp-on-stage {
+  0%, 26% { opacity: 0; }
+  29%, 92% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes lp-off-stage {
+  0%, 26% { opacity: 1; }
+  29%, 92% { opacity: 0; }
+  95%, 100% { opacity: 1; }
+}
+@keyframes lp-press {
+  0%, 44% { transform: none; }
+  46% { transform: scale(0.94); }
+  48%, 100% { transform: none; }
+}
+@keyframes lp-on-approve {
+  0%, 48% { opacity: 0; }
+  51%, 92% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes lp-off-approve {
+  0%, 48% { opacity: 1; }
+  51%, 92% { opacity: 0; }
+  95%, 100% { opacity: 1; }
+}
+@keyframes lp-toast {
+  0%, 62% { opacity: 0; transform: translateY(12px); }
+  65%, 88% { opacity: 1; transform: none; }
+  91%, 100% { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes lp-stream {
+  0% { opacity: 0; transform: translateY(4px); }
+  5%, 88% { opacity: 1; transform: none; }
+  93%, 100% { opacity: 0; transform: none; }
+}
+
+/* A card lifts, crosses one column (its own width plus padding, borders and gap) and settles. */
+@keyframes lp-drag {
+  0%, 16% { opacity: 1; transform: none; }
+  20% { opacity: 1; transform: rotate(-1.5deg); }
+  27% { opacity: 1; transform: translateX(calc(100% + var(--space-8) + 2px)) rotate(-1.5deg); }
+  31%, 84% { opacity: 1; transform: translateX(calc(100% + var(--space-8) + 2px)); }
+  88% { opacity: 0; transform: translateX(calc(100% + var(--space-8) + 2px)); }
+  89% { opacity: 0; transform: none; }
+  94%, 100% { opacity: 1; transform: none; }
+}
+@keyframes lp-drag-lift {
+  0%, 16% { opacity: 0; }
+  20%, 27% { opacity: 1; }
+  31%, 100% { opacity: 0; }
+}
+@keyframes lp-slot {
+  0%, 16% { opacity: 0; }
+  20%, 27% { opacity: 1; }
+  31%, 100% { opacity: 0; }
+}
+
+@keyframes lp-on-paid {
+  0%, 40% { opacity: 0; }
+  46%, 90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes lp-off-paid {
+  0%, 40% { opacity: 1; }
+  46%, 90% { opacity: 0; }
+  96%, 100% { opacity: 1; }
+}
+
+@keyframes lp-marquee {
+  to { transform: translateX(-50%); }
+}

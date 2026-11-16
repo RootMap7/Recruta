@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     // Job description uploads (4 MB max) plus multipart overhead. Vercel caps bodies at 4.5 MB.
     serverActions: { bodySizeLimit: "4.5mb" },
   },
+  // Landing-page photographs are served at 90 so faces stay sharp; everything else keeps the default.
+  images: { qualities: [75, 90] },
   async redirects() {
     return [
       // A job opens on its pipeline. Only real ids match, so /jobs/new is left alone.

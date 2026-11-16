@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -17,8 +18,10 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: { default: "Recruta", template: "%s · Recruta" },
   description: "Brief to shortlist in an afternoon.",
+  // The app is private. Only the landing page (app/page.tsx) opts back in.
   robots: { index: false, follow: false },
 };
 

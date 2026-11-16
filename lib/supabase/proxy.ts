@@ -3,10 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { IDLE_COOKIE, idleCookieOptions, idleVerdict, safeNextPath } from "@/lib/auth/idle";
 import { publicEnv } from "@/lib/env";
 
+/** The landing page and the files crawlers and link previews fetch alongside it. */
+const PUBLIC_FILES = new Set(["/", "/robots.txt", "/sitemap.xml", "/opengraph-image"]);
+
 /** Paths anyone can open without signing in. */
 function isPublicPath(pathname: string) {
   // The calendar feed is fetched by calendar apps, which can't sign in; its token is the key.
-  return pathname === "/login" || pathname.startsWith("/apply/") || pathname.startsWith("/api/calendar/");
+  return (
+    PUBLIC_FILES.has(pathname) || pathname === "/login" || pathname.startsWith("/apply/") || pathname.startsWith("/api/calendar/")
+  );
 }
 
 /**
@@ -61,6 +66,9 @@ export async function updateSession(request: NextRequest) {
   if (pathname === "/login") {
     return redirectTo(safeNextPath(request.nextUrl.searchParams.get("next")));
   }
+
+  // The landing page is for visitors; the recruiter's home is the dashboard.
+  if (pathname === "/") return redirectTo("/dashboard");
 
   if (verdict === "refresh") {
     response.cookies.set(IDLE_COOKIE, String(Date.now()), idleCookieOptions);

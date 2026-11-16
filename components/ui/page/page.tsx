@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 /**
- * Content column: 1280px max, space-4 gutters on phones and space-6 from 768px.
+ * Content column: 1280px, growing to 1920px on large monitors (--container-content), space-4 gutters on phones and space-6 from 768px.
  * Forms use the narrow column so lines and fields stay a readable length.
  */
 export function Page({ children, narrow = false, className }: { children: ReactNode; narrow?: boolean; className?: string }) {

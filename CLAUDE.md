@@ -98,7 +98,7 @@ Colocate a component's types, styles and tests with it. Server actions live in `
 ## Experience principles
 
 ### Spacious
-- Content max width is 1280px. Gutters are `space-6` on desktop and `space-4` on phones. Space between page sections is `space-8` or more, and panel padding is `space-5` or `space-6`.
+- Content max width is 1280px up to laptop sizes, then grows with the window to at most 1920px on large monitors (`--container-content`; decided 16 Nov 2026). Gutters are `space-6` on desktop and `space-4` on phones. Space between page sections is `space-8` or more, and panel padding is `space-5` or `space-6`.
 - One primary action per screen. Put secondary actions in a toolbar or a menu.
 - Give content room: running text is limited to about 70 characters per line. Prefer fewer, larger elements over dense chrome. Density is allowed only in tables and the pipeline board, and only where it helps scanning.
 - Leave breathing room around headings: `heading-1` page titles get `space-8` above the content.

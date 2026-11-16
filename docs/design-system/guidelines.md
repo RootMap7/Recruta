@@ -40,7 +40,7 @@ Recruta is a hiring tool for one recruiter, in light mode only. It should feel l
 
 ## Layout
 
-- Desktop: a 220px sidebar (NavItem) on `surface`, content on `canvas` with `space-6` gutters, max content width 1280px.
+- Desktop: a 220px sidebar (NavItem) on `surface`, content on `canvas` with `space-6` gutters, max content width 1280px, growing with the window to 1920px on large monitors.
 - Job pages: title row, then Tabs (Pipeline, Brief, Job ads, Shortlist pack, Placement).
 - Phones: sidebar becomes a bottom bar; the pipeline shows one stage at a time; candidate review and interview notes must work one-handed.
 - Lead with the summary, then the detail: score and key fields before the CV.

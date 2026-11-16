@@ -136,7 +136,8 @@
   --text-code--font-weight: 400;
 
   /* Layout */
-  --container-content: 1280px;
+  /* 1280px on laptops, then grows with the window so large monitors are not left mostly empty. */
+  --container-content: clamp(1280px, 86vw, 1920px);
   --container-measure: 70ch;
 
   /* Easing */
